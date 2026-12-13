@@ -536,7 +536,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbwcsizD3F6lCG3yd0zyMcNzrgk-ha8K9Alu4pLqO_0P21_Jc52s97oTRLfcEBzWOiy9BQ/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycby4_VT1VmUXco43YRc2Vv_WGOh9C-QwpE40frWpnoDdG5_RTODR2sF0auJKmozp98IGsg/exec";
     const SESSION_KEY = "hogar2_pass_session";
 
     let currentPass = "";
@@ -591,19 +591,53 @@
         .replace(/"/g, "&quot;");
     }
 
-    async function apiCall(payload) {
-      const url = new URL(API_URL);
-      Object.entries(payload || {}).forEach(([k, v]) => {
-        if (v !== undefined && v !== null) {
-          url.searchParams.set(k, String(v));
-        }
-      });
+    function apiCall(payload) {
+      return new Promise((resolve, reject) => {
+        const cbName = "hogar2_cb_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+        const url = new URL(API_URL);
 
-      const res = await fetch(url.toString(), { method: "GET" });
-      if (!res.ok) {
-        throw new Error("HTTP " + res.status);
-      }
-      return await res.json();
+        Object.entries(payload || {}).forEach(([k, v]) => {
+          if (v !== undefined && v !== null) {
+            url.searchParams.set(k, String(v));
+          }
+        });
+        url.searchParams.set("callback", cbName);
+
+        const script = document.createElement("script");
+        let finished = false;
+
+        const cleanup = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(timer);
+          try {
+            delete window[cbName];
+          } catch (_) {
+            window[cbName] = undefined;
+          }
+          if (script.parentNode) {
+            script.parentNode.removeChild(script);
+          }
+        };
+
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error("Tiempo de espera agotado con Apps Script"));
+        }, 15000);
+
+        window[cbName] = (data) => {
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = () => {
+          cleanup();
+          reject(new Error("Error de conexión con Apps Script"));
+        };
+
+        script.src = url.toString();
+        document.body.appendChild(script);
+      });
     }
 
     function renderAll(data) {
@@ -841,7 +875,7 @@
         await loadDashboard();
       } catch (err) {
         playDeniedSound();
-        loginError.textContent = err && err.message ? err.message : "Failed to fetch";
+        loginError.textContent = err && err.message ? err.message : "Error de conexión con Apps Script";
       } finally {
         loginBtn.disabled = false;
         loginBtn.textContent = "Entrar a HOGAR 2";
