@@ -536,7 +536,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbwcsizD3F6ICG3yd0zyMcNzrgk-ha8K9Alu4pLqO_0P21_Jc52s97oTRLfcEBzWOiy9BQ/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbwcsizD3F6lCG3yd0zyMcNzrgk-ha8K9Alu4pLqO_0P21_Jc52s97oTRLfcEBzWOiy9BQ/exec";
     const SESSION_KEY = "hogar2_pass_session";
 
     let currentPass = "";
@@ -591,12 +591,15 @@
         .replace(/"/g, "&quot;");
     }
 
-    async function apiPost(payload) {
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
+    async function apiCall(payload) {
+      const url = new URL(API_URL);
+      Object.entries(payload || {}).forEach(([k, v]) => {
+        if (v !== undefined && v !== null) {
+          url.searchParams.set(k, String(v));
+        }
       });
+
+      const res = await fetch(url.toString(), { method: "GET" });
       if (!res.ok) {
         throw new Error("HTTP " + res.status);
       }
@@ -613,7 +616,6 @@
       document.getElementById("kpiEjecucion").textContent = `${Number(data.tasaEjecucion || 0).toFixed(1)}%`;
       document.getElementById("kpiDespensa").textContent = `${data.agotadosCount ?? 0} / ${data.criticosCount ?? 0}`;
 
-      // Categorías
       const catGrid = document.getElementById("categoriasGrid");
       const cats = Object.entries(data.porCategoria || {}).sort((a, b) => b[1] - a[1]);
       if (!cats.length) {
@@ -624,7 +626,6 @@
           .join("");
       }
 
-      // Filtro categorías en Gastos
       const selectCat = document.getElementById("filtroGastoCat");
       const prevCat = selectCat.value;
       const uniqueCats = Array.from(new Set((data.gastos || []).map(g => g.categoria).filter(Boolean))).sort();
@@ -709,7 +710,7 @@
           const nuevoEstado = sel.value;
           sel.disabled = true;
           try {
-            const resp = await apiPost({
+            const resp = await apiCall({
               action: "updateDespensaEstado",
               pass: currentPass,
               rowNumber,
@@ -770,7 +771,7 @@
           const nuevoEstado = sel.value;
           sel.disabled = true;
           try {
-            const resp = await apiPost({
+            const resp = await apiCall({
               action: "updateCronogramaEstado",
               pass: currentPass,
               rowNumber,
@@ -810,7 +811,7 @@
     }
 
     async function loadDashboard() {
-      const resp = await apiPost({ action: "getDashboardData", pass: currentPass });
+      const resp = await apiCall({ action: "getDashboardData", pass: currentPass });
       if (!resp.ok) {
         throw new Error(resp.error || resp.message || "Error al cargar datos");
       }
@@ -827,7 +828,7 @@
       loginBtn.textContent = "Verificando...";
 
       try {
-        const auth = await apiPost({ action: "login", pass });
+        const auth = await apiCall({ action: "login", pass });
         if (!auth.ok) {
           playDeniedSound();
           loginError.textContent = auth.message || "Acceso denegado: clave incorrecta.";
@@ -882,7 +883,6 @@
     document.getElementById("filtroDespensaEstado").addEventListener("change", renderDespensa);
     document.getElementById("filtroCronoTexto").addEventListener("input", renderCronograma);
 
-    // Restaurar sesión si existe en la pestaña actual
     const savedPass = sessionStorage.getItem(SESSION_KEY);
     if (savedPass) {
       currentPass = savedPass;
