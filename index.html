@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d1218" />
+  <title>CENTRO DE CONTROL HOGAR — HOGAR 2</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #0d1218;
+      --surface: #151d27;
+      --surface-2: #1c2633;
+      --border: #2a3748;
+      --text: #e8eef5;
+      --muted: #93a3b8;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.14);
+      --warn: #eab308;
+      --warn-soft: rgba(234, 179, 8, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Login */
+    .login-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .login-card h1 {
+      margin: 0 0 6px;
+      font-size: 1.3rem;
+    }
+
+    .login-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input, select, button {
+      font-family: inherit;
+    }
+
+    .input-pass {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+    }
+
+    .input-pass:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px 14px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #06140b;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status-text {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      min-height: 20px;
+    }
+
+    .status-error { color: #f87171; }
+    .status-ok { color: #4ade80; }
+
+    /* App Shell */
+    .app-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .topbar-title {
+      margin: 0;
+      font-size: 1.12rem;
+    }
+
+    .topbar-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover { border-color: var(--muted); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(34, 197, 94, 0.4);
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .panel h3 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+
+    .cat-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .cat-name { font-size: 0.8rem; color: var(--muted); }
+    .cat-amt { font-size: 1rem; font-weight: 700; margin-top: 3px; }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .chip-ok { background: var(--accent-soft); color: #4ade80; }
+    .chip-warn { background: var(--warn-soft); color: #facc15; }
+    .chip-danger { background: var(--danger-soft); color: #f87171; }
+    .chip-info { background: var(--info-soft); color: #38bdf8; }
+
+    select.estado-select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.82rem;
+    }
+
+    .doc-link {
+      color: var(--info);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .doc-link:hover { text-decoration: underline; }
+
+    .empty-msg {
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA DE ACCESO -->
+  <section id="loginView" class="login-wrap">
+    <div class="login-card">
+      <span class="badge-pill">HOGAR 2 • V2</span>
+      <h1>CENTRO DE CONTROL HOGAR</h1>
+      <div class="login-sub">Frontend estático conectado a tu planilla copia vía Apps Script.</div>
+
+      <form id="loginForm">
+        <label class="field-label" for="passInput">Clave de acceso</label>
+        <input id="passInput" class="input-pass" type="password" placeholder="Ingresa tu clave" autocomplete="current-password" required />
+        <button id="loginBtn" class="btn-primary" type="submit">Entrar a HOGAR 2</button>
+      </form>
+
+      <div id="loginStatus" class="status-text"></div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD PRINCIPAL -->
+  <main id="appView" class="app-wrap hidden">
+    <header class="topbar">
+      <div>
+        <h1 class="topbar-title">CENTRO DE CONTROL HOGAR</h1>
+        <div id="metaInfo" class="topbar-meta">HOGAR 2 • Sincronizando...</div>
+      </div>
+      <div class="topbar-actions">
+        <button id="refreshBtn" class="btn-ghost" type="button">Actualizar</button>
+        <button id="logoutBtn" class="btn-ghost" type="button">Salir</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="resumen" type="button">Resumen</button>
+      <button class="tab-btn" data-tab="gastos" type="button">Gastos</button>
+      <button class="tab-btn" data-tab="despensa" type="button">Despensa</button>
+      <button class="tab-btn" data-tab="cronograma" type="button">Cronograma</button>
+      <button class="tab-btn" data-tab="documentos" type="button">Documentos</button>
+    </nav>
+
+    <!-- RESUMEN -->
+    <section id="tab-resumen" class="tab-panel">
+      <div class="kpis">
+        <div class="kpi-card">
+          <div class="kpi-label">Presupuesto</div>
+          <div id="kpiPresupuesto" class="kpi-value">S/ 0.00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Gastado</div>
+          <div id="kpiGastado" class="kpi-value">S/ 0.00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Saldo Disponible</div>
+          <div id="kpiSaldo" class="kpi-value">S/ 0.00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Ejecución</div>
+          <div id="kpiEjecucion" class="kpi-value">0.0%</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Despensa (Agotados / Casi)</div>
+          <div id="kpiDespensa" class="kpi-value">0 / 0</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Gastos por categoría</h3>
+        <div id="categoriasGrid" class="cat-grid"></div>
+      </div>
+    </section>
+
+    <!-- GASTOS -->
+    <section id="tab-gastos" class="tab-panel hidden">
+      <div class="panel">
+        <h3>Registro de gastos</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Categoría</th>
+                <th>Observación</th>
+                <th>Relevancia</th>
+                <th>Costo</th>
+              </tr>
+            </thead>
+            <tbody id="gastosBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DESPENSA -->
+    <section id="tab-despensa" class="tab-panel hidden">
+      <div class="panel">
+        <h3>Despensa de Alimentos</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Producto</th>
+                <th>Categoría</th>
+                <th>Stock / Porciones</th>
+                <th>Durabilidad</th>
+                <th>Lugar</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="despensaBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRONOGRAMA -->
+    <section id="tab-cronograma" class="tab-panel hidden">
+      <div class="panel">
+        <h3>Cronograma de comidas</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Día</th>
+                <th>Fecha</th>
+                <th>Receta / Menú</th>
+                <th>Ingredientes</th>
+                <th>Estado de compra</th>
+              </tr>
+            </thead>
+            <tbody id="cronogramaBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCUMENTOS -->
+    <section id="tab-documentos" class="tab-panel hidden">
+      <div class="panel">
+        <h3>Documentos y enlaces</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Observación</th>
+                <th>Fecha</th>
+                <th>Enlace</th>
+              </tr>
+            </thead>
+            <tbody id="documentosBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyuKFrRxWu-Upeqop891ssX09lhLnl2yOTB1dQsf0yKBaQUQ45F4C1BGDu03HvXIKNe0A/exec';
+    const SESSION_KEY = 'hogar2_pass_session';
+
+    let currentPass = '';
+    let dashboardData = null;
+
+    function formatSol(num) {
+      const val = Number(num || 0);
+      return 'S/ ' + val.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function statusChipHtml(text) {
+      const low = String(text || '').toLowerCase();
+      let cls = 'chip-info';
+      let icon = '•';
+
+      if (low.includes('listo') || low.includes('comprado') || low.includes('abastecido') && !low.includes('no ')) {
+        cls = 'chip-ok';
+        icon = '✓';
+      } else if (low.includes('casi') || low.includes('falta')) {
+        cls = 'chip-warn';
+        icon = '!';
+      } else if (low.includes('agotado') || low.includes('no abastecido')) {
+        cls = 'chip-danger';
+        icon = '×';
+      }
+
+      return `<span class="chip ${cls}"><span>${icon}</span><span>${escapeHtml(text)}</span></span>`;
+    }
+
+    async function callApi(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        throw new Error('Respuesta no JSON desde Apps Script. Verifica que la implementación tenga acceso a Cualquier usuario.');
+      }
+    }
+
+    function setLoginMessage(msg, type = '') {
+      const el = document.getElementById('loginStatus');
+      el.textContent = msg;
+      el.className = 'status-text ' + (type === 'error' ? 'status-error' : type === 'ok' ? 'status-ok' : '');
+    }
+
+    function showApp() {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('appView').classList.remove('hidden');
+    }
+
+    function showLogin() {
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+    }
+
+    function renderDashboard(data) {
+      dashboardData = data;
+      document.getElementById('metaInfo').textContent =
+        `${data.project || 'HOGAR 2'} • Hoja: ${data.sheetName || '-'} • Actualizado: ${data.updatedAt || '-'}`;
+
+      document.getElementById('kpiPresupuesto').textContent = formatSol(data.presupuesto);
+      document.getElementById('kpiGastado').textContent = formatSol(data.totalGastado);
+      document.getElementById('kpiSaldo').textContent = formatSol(data.saldoDisponible);
+      document.getElementById('kpiEjecucion').textContent = `${Number(data.tasaEjecucion || 0).toFixed(1)}%`;
+      document.getElementById('kpiDespensa').textContent = `${data.agotadosCount || 0} / ${data.criticosCount || 0}`;
+
+      // Categorías
+      const catGrid = document.getElementById('categoriasGrid');
+      const cats = data.porCategoria || {};
+      const catEntries = Object.entries(cats);
+      if (!catEntries.length) {
+        catGrid.innerHTML = `<div class="empty-msg">Sin gastos registrados aún.</div>`;
+      } else {
+        catGrid.innerHTML = catEntries
+          .sort((a, b) => b[1] - a[1])
+          .map(([cat, amt]) => `
+            <div class="cat-item">
+              <div class="cat-name">${escapeHtml(cat)}</div>
+              <div class="cat-amt">${formatSol(amt)}</div>
+            </div>
+          `).join('');
+      }
+
+      // Gastos
+      const gastosBody = document.getElementById('gastosBody');
+      const gastos = data.gastos || [];
+      gastosBody.innerHTML = gastos.length ? gastos.map(g => `
+        <tr>
+          <td>${escapeHtml(g.fecha)}</td>
+          <td>${escapeHtml(g.categoria)}</td>
+          <td>${escapeHtml(g.observacion)}</td>
+          <td>${escapeHtml(g.relevancia || '-')}</td>
+          <td><strong>${formatSol(g.costo)}</strong></td>
+        </tr>
+      `).join('') : `<tr><td colspan="5" class="empty-msg">No hay gastos para mostrar.</td></tr>`;
+
+      // Despensa
+      const despensaBody = document.getElementById('despensaBody');
+      const despensa = data.despensa || [];
+      const opcionesDespensa = ['Listo', 'Casi agotado', 'Agotado'];
+      despensaBody.innerHTML = despensa.length ? despensa.map(d => {
+        const opts = Array.from(new Set([...opcionesDespensa, d.estado].filter(Boolean)));
+        return `
+          <tr>
+            <td><strong>${escapeHtml(d.producto)}</strong></td>
+            <td>${escapeHtml(d.categoria)}</td>
+            <td>${escapeHtml(d.porciones)}</td>
+            <td>${escapeHtml(d.durabilidad)}</td>
+            <td>${escapeHtml(d.lugar)}</td>
+            <td>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                ${statusChipHtml(d.estado)}
+                <select class="estado-select" data-despensa-row="${d.rowNumber}">
+                  ${opts.map(op => `<option value="${escapeHtml(op)}" ${op === d.estado ? 'selected' : ''}>${escapeHtml(op)}</option>`).join('')}
+                </select>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('') : `<tr><td colspan="6" class="empty-msg">No hay ítems en la despensa.</td></tr>`;
+
+      // Cronograma (incluye "No abastecido")
+      const cronoBody = document.getElementById('cronogramaBody');
+      const crono = data.cronograma || [];
+      const opcionesCrono = ['Falta Comprar', 'Comprado', 'No abastecido'];
+      cronoBody.innerHTML = crono.length ? crono.map(c => {
+        const opts = Array.from(new Set([...opcionesCrono, c.estadoCompra].filter(Boolean)));
+        return `
+          <tr>
+            <td><strong>${escapeHtml(c.dia)}</strong></td>
+            <td>${escapeHtml(c.fecha)}</td>
+            <td>${escapeHtml(c.receta)}</td>
+            <td>${escapeHtml(c.ingredientes)}</td>
+            <td>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                ${statusChipHtml(c.estadoCompra)}
+                <select class="estado-select" data-crono-row="${c.rowNumber}">
+                  ${opts.map(op => `<option value="${escapeHtml(op)}" ${op === c.estadoCompra ? 'selected' : ''}>${escapeHtml(op)}</option>`).join('')}
+                </select>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('') : `<tr><td colspan="5" class="empty-msg">No hay filas en el cronograma.</td></tr>`;
+
+      // Documentos
+      const docsBody = document.getElementById('documentosBody');
+      const docs = data.documentos || [];
+      docsBody.innerHTML = docs.length ? docs.map(doc => `
+        <tr>
+          <td><strong>${escapeHtml(doc.tipo)}</strong></td>
+          <td>${escapeHtml(doc.observacion || '-')}</td>
+          <td>${escapeHtml(doc.fecha || '-')}</td>
+          <td>${doc.url ? `<a class="doc-link" href="${escapeHtml(doc.url)}" target="_blank" rel="noopener noreferrer">Abrir enlace</a>` : '-'}</td>
+        </tr>
+      `).join('') : `<tr><td colspan="4" class="empty-msg">No hay documentos registrados.</td></tr>`;
+    }
+
+    async function loadDashboard() {
+      const refreshBtn = document.getElementById('refreshBtn');
+      refreshBtn.disabled = true;
+      refreshBtn.textContent = 'Cargando...';
+      try {
+        const data = await callApi({ action: 'getDashboardData', pass: currentPass });
+        if (!data.ok) {
+          throw new Error(data.message || data.error || 'No se pudo cargar el tablero.');
+        }
+        renderDashboard(data);
+      } catch (err) {
+        alert('Error en HOGAR 2: ' + err.message);
+      } finally {
+        refreshBtn.disabled = false;
+        refreshBtn.textContent = 'Actualizar';
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pass = document.getElementById('passInput').value;
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      setLoginMessage('Verificando clave con HOGAR 2...');
+
+      try {
+        const res = await callApi({ action: 'login', pass });
+        if (!res.ok) {
+          setLoginMessage(res.message || 'Clave incorrecta.', 'error');
+          return;
+        }
+        currentPass = pass;
+        sessionStorage.setItem(SESSION_KEY, pass);
+        setLoginMessage('Acceso concedido. Cargando datos...', 'ok');
+        showApp();
+        await loadDashboard();
+      } catch (err) {
+        setLoginMessage(err.message, 'error');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', loadDashboard);
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      currentPass = '';
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById('passInput').value = '';
+      setLoginMessage('');
+      showLogin();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tabName = btn.getAttribute('data-tab');
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + tabName).classList.remove('hidden');
+      });
+    });
+
+    document.addEventListener('change', async (e) => {
+      const target = e.target;
+      if (!target.classList.contains('estado-select')) return;
+
+      const despensaRow = target.getAttribute('data-despensa-row');
+      const cronoRow = target.getAttribute('data-crono-row');
+      const nuevoEstado = target.value;
+      target.disabled = true;
+
+      try {
+        let res;
+        if (despensaRow) {
+          res = await callApi({
+            action: 'updateDespensaEstado',
+            pass: currentPass,
+            rowNumber: Number(despensaRow),
+            nuevoEstado
+          });
+        } else if (cronoRow) {
+          res = await callApi({
+            action: 'updateCronogramaEstado',
+            pass: currentPass,
+            rowNumber: Number(cronoRow),
+            nuevoEstado
+          });
+        }
+        if (res && res.ok) {
+          renderDashboard(res);
+        } else if (res) {
+          throw new Error(res.error || res.message || 'No se pudo actualizar el estado.');
+        }
+      } catch (err) {
+        alert('Error al guardar cambio: ' + err.message);
+        await loadDashboard();
+      } finally {
+        target.disabled = false;
+      }
+    });
+
+    // Auto-login si ya había sesión en esta pestaña
+    (async function init() {
+      const saved = sessionStorage.getItem(SESSION_KEY);
+      if (saved) {
+        currentPass = saved;
+        try {
+          const res = await callApi({ action: 'login', pass: saved });
+          if (res.ok) {
+            showApp();
+            await loadDashboard();
+          } else {
+            sessionStorage.removeItem(SESSION_KEY);
+          }
+        } catch (_) {
+          // Dejar visible el login para reintentar
+        }
+      }
+    })();
+  </script>
+</body>
+</html>
