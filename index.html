@@ -3,264 +3,278 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0d1218" />
-  <title>CENTRO DE CONTROL HOGAR — HOGAR 2</title>
-  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>HOGAR 2 • Centro de Control Hogar</title>
   <style>
     :root {
-      --bg: #0d1218;
-      --surface: #151d27;
-      --surface-2: #1c2633;
-      --border: #2a3748;
-      --text: #e8eef5;
-      --muted: #93a3b8;
-      --accent: #22c55e;
-      --accent-soft: rgba(34, 197, 94, 0.14);
-      --warn: #eab308;
-      --warn-soft: rgba(234, 179, 8, 0.14);
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182032;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e6edf7;
+      --muted: #93a1b5;
+      --primary: #22c55e;
+      --primary-hover: #16a34a;
       --danger: #ef4444;
-      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warn: #f59e0b;
       --info: #38bdf8;
-      --info-soft: rgba(56, 189, 248, 0.14);
+      --radius: 14px;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      margin: 0;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
+      line-height: 1.45;
     }
 
-    .hidden { display: none !important; }
+    .hidden {
+      display: none !important;
+    }
 
     /* Login */
     .login-wrap {
       min-height: 100vh;
       display: grid;
       place-items: center;
-      padding: 18px;
+      padding: 20px;
     }
 
     .login-card {
       width: 100%;
-      max-width: 390px;
+      max-width: 400px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
-    .badge-pill {
+    .badge {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(34, 197, 94, 0.3);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      background: rgba(34, 197, 94, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      margin-bottom: 14px;
     }
 
     .login-card h1 {
-      margin: 0 0 6px;
-      font-size: 1.3rem;
+      font-size: 21px;
+      margin-bottom: 6px;
     }
 
-    .login-sub {
+    .login-card p {
       color: var(--muted);
-      font-size: 0.88rem;
-      margin-bottom: 18px;
+      font-size: 13.5px;
+      margin-bottom: 20px;
     }
 
-    .field-label {
+    label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 12.5px;
       color: var(--muted);
       margin-bottom: 6px;
     }
 
-    input, select, button {
-      font-family: inherit;
-    }
-
-    .input-pass {
+    input[type="password"],
+    input[type="text"],
+    select {
       width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
       background: var(--surface-2);
+      border: 1px solid var(--border);
       color: var(--text);
-      font-size: 0.98rem;
-      margin-bottom: 12px;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 14px;
+      outline: none;
     }
 
-    .input-pass:focus, select:focus {
-      outline: none;
-      border-color: var(--accent);
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 11px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
     }
 
     .btn-primary {
-      width: 100%;
-      padding: 11px 14px;
-      border: none;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #06140b;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
+      background: var(--primary);
+      color: #06210f;
     }
 
-    .btn-primary:disabled {
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      width: auto;
+      margin-top: 0;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn:disabled {
       opacity: 0.6;
       cursor: not-allowed;
     }
 
-    .status-text {
+    .error-msg {
       margin-top: 12px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      min-height: 20px;
+      font-size: 13px;
+      color: #f87171;
+      min-height: 18px;
     }
-
-    .status-error { color: #f87171; }
-    .status-ok { color: #4ade80; }
 
     /* App Shell */
-    .app-wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 16px 14px 40px;
-    }
-
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(18, 24, 38, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
     }
 
-    .topbar-title {
-      margin: 0;
-      font-size: 1.12rem;
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
     }
 
-    .topbar-meta {
-      font-size: 0.8rem;
+    .brand-sub {
+      font-size: 12px;
       color: var(--muted);
-      margin-top: 3px;
     }
 
     .topbar-actions {
       display: flex;
-      gap: 8px;
       align-items: center;
-    }
-
-    .btn-ghost {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 12px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-ghost:hover { border-color: var(--muted); }
-
-    .tabs {
-      display: flex;
       gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 12px 18px 0;
       overflow-x: auto;
-      padding-bottom: 4px;
-      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
     }
 
     .tab-btn {
-      background: var(--surface);
+      background: transparent;
       color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: none;
+      border-bottom: 2px solid transparent;
       padding: 9px 14px;
-      font-size: 0.88rem;
+      font-size: 13.5px;
       font-weight: 600;
-      white-space: nowrap;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .tab-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: rgba(34, 197, 94, 0.4);
+      color: var(--text);
+      border-bottom-color: var(--primary);
     }
 
-    .kpis {
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+
+    .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
     }
 
     .kpi-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 14px;
+      border-radius: var(--radius);
+      padding: 16px;
     }
 
     .kpi-label {
-      font-size: 0.78rem;
+      font-size: 12px;
       color: var(--muted);
       margin-bottom: 6px;
     }
 
     .kpi-value {
-      font-size: 1.25rem;
-      font-weight: 800;
+      font-size: 22px;
+      font-weight: 700;
     }
 
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: var(--radius);
       padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
-    .panel h3 {
-      margin: 0 0 12px;
-      font-size: 1rem;
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
     }
 
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
       gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .cat-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+    .toolbar input,
+    .toolbar select {
+      max-width: 240px;
+      padding: 8px 11px;
+      font-size: 13px;
     }
-
-    .cat-name { font-size: 0.8rem; color: var(--muted); }
-    .cat-amt { font-size: 1rem; font-weight: 700; margin-top: 3px; }
 
     .table-wrap {
       overflow-x: auto;
@@ -269,510 +283,618 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.88rem;
+      font-size: 13px;
     }
 
-    th, td {
+    th,
+    td {
       text-align: left;
-      padding: 10px 8px;
+      padding: 10px 12px;
       border-bottom: 1px solid var(--border);
-      vertical-align: middle;
     }
 
     th {
       color: var(--muted);
-      font-size: 0.78rem;
+      font-weight: 600;
+      font-size: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
     }
 
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
+    .cat-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
     }
 
-    .chip-ok { background: var(--accent-soft); color: #4ade80; }
-    .chip-warn { background: var(--warn-soft); color: #facc15; }
-    .chip-danger { background: var(--danger-soft); color: #f87171; }
-    .chip-info { background: var(--info-soft); color: #38bdf8; }
-
-    select.estado-select {
+    .cat-item {
       background: var(--surface-2);
-      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 0.82rem;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
     }
 
-    .doc-link {
+    .link-btn {
       color: var(--info);
       text-decoration: none;
       font-weight: 600;
     }
 
-    .doc-link:hover { text-decoration: underline; }
+    .link-btn:hover {
+      text-decoration: underline;
+    }
 
-    .empty-msg {
-      color: var(--muted);
-      font-size: 0.9rem;
-      padding: 10px 0;
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 15px;
+      border-radius: 10px;
+      font-size: 13px;
+      z-index: 50;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
     }
   </style>
 </head>
 <body>
-
-  <!-- PANTALLA DE ACCESO -->
-  <section id="loginView" class="login-wrap">
-    <div class="login-card">
-      <span class="badge-pill">HOGAR 2 • V2</span>
+  <!-- LOGIN -->
+  <section id="loginScreen" class="login-wrap">
+    <form id="loginForm" class="login-card">
+      <span class="badge">HOGAR 2 • V2</span>
       <h1>CENTRO DE CONTROL HOGAR</h1>
-      <div class="login-sub">Frontend estático conectado a tu planilla copia vía Apps Script.</div>
+      <p>Frontend estático conectado a tu planilla copia vía Apps Script.</p>
 
-      <form id="loginForm">
-        <label class="field-label" for="passInput">Clave de acceso</label>
-        <input id="passInput" class="input-pass" type="password" placeholder="Ingresa tu clave" autocomplete="current-password" required />
-        <button id="loginBtn" class="btn-primary" type="submit">Entrar a HOGAR 2</button>
-      </form>
+      <label for="passInput">Clave de acceso</label>
+      <input
+        id="passInput"
+        type="password"
+        placeholder="Ingresa tu clave"
+        autocomplete="current-password"
+        required
+      />
 
-      <div id="loginStatus" class="status-text"></div>
-    </div>
+      <button id="loginBtn" type="submit" class="btn btn-primary">Entrar a HOGAR 2</button>
+      <div id="loginError" class="error-msg" role="alert"></div>
+    </form>
   </section>
 
-  <!-- DASHBOARD PRINCIPAL -->
-  <main id="appView" class="app-wrap hidden">
+  <!-- DASHBOARD -->
+  <section id="appScreen" class="hidden">
     <header class="topbar">
       <div>
-        <h1 class="topbar-title">CENTRO DE CONTROL HOGAR</h1>
-        <div id="metaInfo" class="topbar-meta">HOGAR 2 • Sincronizando...</div>
+        <div class="brand-title">HOGAR 2 • Centro de Control Hogar</div>
+        <div id="metaInfo" class="brand-sub">Conectando...</div>
       </div>
       <div class="topbar-actions">
-        <button id="refreshBtn" class="btn-ghost" type="button">Actualizar</button>
-        <button id="logoutBtn" class="btn-ghost" type="button">Salir</button>
+        <button id="refreshBtn" type="button" class="btn btn-secondary">Actualizar</button>
+        <button id="logoutBtn" type="button" class="btn btn-secondary">Salir</button>
       </div>
     </header>
 
-    <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="resumen" type="button">Resumen</button>
-      <button class="tab-btn" data-tab="gastos" type="button">Gastos</button>
-      <button class="tab-btn" data-tab="despensa" type="button">Despensa</button>
-      <button class="tab-btn" data-tab="cronograma" type="button">Cronograma</button>
-      <button class="tab-btn" data-tab="documentos" type="button">Documentos</button>
+    <nav class="nav-tabs" aria-label="Secciones">
+      <button type="button" class="tab-btn active" data-tab="resumen">Resumen</button>
+      <button type="button" class="tab-btn" data-tab="gastos">Gastos</button>
+      <button type="button" class="tab-btn" data-tab="despensa">Despensa</button>
+      <button type="button" class="tab-btn" data-tab="cronograma">Cronograma</button>
+      <button type="button" class="tab-btn" data-tab="documentos">Documentos</button>
     </nav>
 
-    <!-- RESUMEN -->
-    <section id="tab-resumen" class="tab-panel">
-      <div class="kpis">
-        <div class="kpi-card">
-          <div class="kpi-label">Presupuesto</div>
-          <div id="kpiPresupuesto" class="kpi-value">S/ 0.00</div>
+    <main class="container">
+      <!-- RESUMEN -->
+      <div id="tab-resumen" class="tab-panel">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Presupuesto</div>
+            <div id="kpiPresupuesto" class="kpi-value">S/ 0.00</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Gastado</div>
+            <div id="kpiGastado" class="kpi-value">S/ 0.00</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Saldo Disponible</div>
+            <div id="kpiSaldo" class="kpi-value">S/ 0.00</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Ejecución</div>
+            <div id="kpiEjecucion" class="kpi-value">0.0%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Despensa (Agotados / Casi)</div>
+            <div id="kpiDespensa" class="kpi-value">0 / 0</div>
+          </div>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Total Gastado</div>
-          <div id="kpiGastado" class="kpi-value">S/ 0.00</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Saldo Disponible</div>
-          <div id="kpiSaldo" class="kpi-value">S/ 0.00</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Ejecución</div>
-          <div id="kpiEjecucion" class="kpi-value">0.0%</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Despensa (Agotados / Casi)</div>
-          <div id="kpiDespensa" class="kpi-value">0 / 0</div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Gastos por categoría</h2>
+          </div>
+          <div id="categoriasGrid" class="cat-list"></div>
         </div>
       </div>
 
-      <div class="panel">
-        <h3>Gastos por categoría</h3>
-        <div id="categoriasGrid" class="cat-grid"></div>
-      </div>
-    </section>
-
-    <!-- GASTOS -->
-    <section id="tab-gastos" class="tab-panel hidden">
-      <div class="panel">
-        <h3>Registro de gastos</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Fecha</th>
-                <th>Categoría</th>
-                <th>Observación</th>
-                <th>Relevancia</th>
-                <th>Costo</th>
-              </tr>
-            </thead>
-            <tbody id="gastosBody"></tbody>
-          </table>
+      <!-- GASTOS -->
+      <div id="tab-gastos" class="tab-panel hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Registro de gastos</h2>
+          </div>
+          <div class="toolbar">
+            <input id="filtroGastoTexto" type="text" placeholder="Buscar observación o categoría..." />
+            <select id="filtroGastoCat">
+              <option value="">Todas las categorías</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Categoría</th>
+                  <th>Relevancia</th>
+                  <th>Observación</th>
+                  <th>Costo</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyGastos"></tbody>
+            </table>
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- DESPENSA -->
-    <section id="tab-despensa" class="tab-panel hidden">
-      <div class="panel">
-        <h3>Despensa de Alimentos</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Producto</th>
-                <th>Categoría</th>
-                <th>Stock / Porciones</th>
-                <th>Durabilidad</th>
-                <th>Lugar</th>
-                <th>Estado</th>
-              </tr>
-            </thead>
-            <tbody id="despensaBody"></tbody>
-          </table>
+      <!-- DESPENSA -->
+      <div id="tab-despensa" class="tab-panel hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Despensa de Alimentos</h2>
+          </div>
+          <div class="toolbar">
+            <input id="filtroDespensaTexto" type="text" placeholder="Buscar alimento o lugar..." />
+            <select id="filtroDespensaEstado">
+              <option value="">Todos los estados</option>
+              <option value="Listo">Listo</option>
+              <option value="Casi agotado">Casi agotado</option>
+              <option value="Agotado">Agotado</option>
+              <option value="No abastecido">No abastecido</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Producto</th>
+                  <th>Categoría</th>
+                  <th>Cantidad / Stock</th>
+                  <th>Durabilidad</th>
+                  <th>Lugar</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyDespensa"></tbody>
+            </table>
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- CRONOGRAMA -->
-    <section id="tab-cronograma" class="tab-panel hidden">
-      <div class="panel">
-        <h3>Cronograma de comidas</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Día</th>
-                <th>Fecha</th>
-                <th>Receta / Menú</th>
-                <th>Ingredientes</th>
-                <th>Estado de compra</th>
-              </tr>
-            </thead>
-            <tbody id="cronogramaBody"></tbody>
-          </table>
+      <!-- CRONOGRAMA -->
+      <div id="tab-cronograma" class="tab-panel hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Cronograma de comidas</h2>
+          </div>
+          <div class="toolbar">
+            <input id="filtroCronoTexto" type="text" placeholder="Buscar día, receta o ingredientes..." />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Día</th>
+                  <th>Fecha</th>
+                  <th>Receta / Menú</th>
+                  <th>Ingredientes</th>
+                  <th>Estado de compra</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyCronograma"></tbody>
+            </table>
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- DOCUMENTOS -->
-    <section id="tab-documentos" class="tab-panel hidden">
-      <div class="panel">
-        <h3>Documentos y enlaces</h3>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Tipo</th>
-                <th>Observación</th>
-                <th>Fecha</th>
-                <th>Enlace</th>
-              </tr>
-            </thead>
-            <tbody id="documentosBody"></tbody>
-          </table>
+      <!-- DOCUMENTOS -->
+      <div id="tab-documentos" class="tab-panel hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Documentos y enlaces</h2>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tipo</th>
+                  <th>Observación</th>
+                  <th>Fecha</th>
+                  <th>Enlace</th>
+                </tr>
+              </thead>
+              <tbody id="tbodyDocumentos"></tbody>
+            </table>
+          </div>
         </div>
       </div>
-    </section>
-  </main>
+    </main>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbyuKFrRxWu-Upeqop891ssX09lhLnl2yOTB1dQsf0yKBaQUQ45F4C1BGDu03HvXIKNe0A/exec';
-    const SESSION_KEY = 'hogar2_pass_session';
+    const API_URL = "https://script.google.com/macros/s/AKfycbwcsizD3F6ICG3yd0zyMcNzrgk-ha8K9Alu4pLqO_0P21_Jc52s97oTRLfcEBzWOiy9BQ/exec";
+    const SESSION_KEY = "hogar2_pass_session";
 
-    let currentPass = '';
+    let currentPass = "";
     let dashboardData = null;
 
-    function formatSol(num) {
-      const val = Number(num || 0);
-      return 'S/ ' + val.toLocaleString('es-PE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const loginScreen = document.getElementById("loginScreen");
+    const appScreen = document.getElementById("appScreen");
+    const loginForm = document.getElementById("loginForm");
+    const passInput = document.getElementById("passInput");
+    const loginBtn = document.getElementById("loginBtn");
+    const loginError = document.getElementById("loginError");
+    const metaInfo = document.getElementById("metaInfo");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.add("hidden"), 2800);
+    }
+
+    function playDeniedSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(190, ctx.currentTime);
+        osc.frequency.linearRampToValueAtTime(125, ctx.currentTime + 0.24);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.26);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.27);
+        osc.onended = () => ctx.close();
+      } catch (_) {}
+    }
+
+    function formatMoney(n) {
+      const val = Number(n || 0);
+      return "S/ " + val.toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function statusChipHtml(text) {
-      const low = String(text || '').toLowerCase();
-      let cls = 'chip-info';
-      let icon = '•';
-
-      if (low.includes('listo') || low.includes('comprado') || low.includes('abastecido') && !low.includes('no ')) {
-        cls = 'chip-ok';
-        icon = '✓';
-      } else if (low.includes('casi') || low.includes('falta')) {
-        cls = 'chip-warn';
-        icon = '!';
-      } else if (low.includes('agotado') || low.includes('no abastecido')) {
-        cls = 'chip-danger';
-        icon = '×';
-      }
-
-      return `<span class="chip ${cls}"><span>${icon}</span><span>${escapeHtml(text)}</span></span>`;
-    }
-
-    async function callApi(payload) {
+    async function apiPost(payload) {
       const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
       });
-      const text = await res.text();
-      try {
-        return JSON.parse(text);
-      } catch (e) {
-        throw new Error('Respuesta no JSON desde Apps Script. Verifica que la implementación tenga acceso a Cualquier usuario.');
+      if (!res.ok) {
+        throw new Error("HTTP " + res.status);
       }
+      return await res.json();
     }
 
-    function setLoginMessage(msg, type = '') {
-      const el = document.getElementById('loginStatus');
-      el.textContent = msg;
-      el.className = 'status-text ' + (type === 'error' ? 'status-error' : type === 'ok' ? 'status-ok' : '');
-    }
-
-    function showApp() {
-      document.getElementById('loginView').classList.add('hidden');
-      document.getElementById('appView').classList.remove('hidden');
-    }
-
-    function showLogin() {
-      document.getElementById('appView').classList.add('hidden');
-      document.getElementById('loginView').classList.remove('hidden');
-    }
-
-    function renderDashboard(data) {
+    function renderAll(data) {
       dashboardData = data;
-      document.getElementById('metaInfo').textContent =
-        `${data.project || 'HOGAR 2'} • Hoja: ${data.sheetName || '-'} • Actualizado: ${data.updatedAt || '-'}`;
+      metaInfo.textContent = `Hoja: ${data.sheetName || "Copia"} • Actualizado: ${data.updatedAt || "--:--:--"}`;
 
-      document.getElementById('kpiPresupuesto').textContent = formatSol(data.presupuesto);
-      document.getElementById('kpiGastado').textContent = formatSol(data.totalGastado);
-      document.getElementById('kpiSaldo').textContent = formatSol(data.saldoDisponible);
-      document.getElementById('kpiEjecucion').textContent = `${Number(data.tasaEjecucion || 0).toFixed(1)}%`;
-      document.getElementById('kpiDespensa').textContent = `${data.agotadosCount || 0} / ${data.criticosCount || 0}`;
+      document.getElementById("kpiPresupuesto").textContent = formatMoney(data.presupuesto);
+      document.getElementById("kpiGastado").textContent = formatMoney(data.totalGastado);
+      document.getElementById("kpiSaldo").textContent = formatMoney(data.saldoDisponible);
+      document.getElementById("kpiEjecucion").textContent = `${Number(data.tasaEjecucion || 0).toFixed(1)}%`;
+      document.getElementById("kpiDespensa").textContent = `${data.agotadosCount ?? 0} / ${data.criticosCount ?? 0}`;
 
       // Categorías
-      const catGrid = document.getElementById('categoriasGrid');
-      const cats = data.porCategoria || {};
-      const catEntries = Object.entries(cats);
-      if (!catEntries.length) {
-        catGrid.innerHTML = `<div class="empty-msg">Sin gastos registrados aún.</div>`;
+      const catGrid = document.getElementById("categoriasGrid");
+      const cats = Object.entries(data.porCategoria || {}).sort((a, b) => b[1] - a[1]);
+      if (!cats.length) {
+        catGrid.innerHTML = `<div class="cat-item"><span>Sin gastos registrados</span><strong>S/ 0.00</strong></div>`;
       } else {
-        catGrid.innerHTML = catEntries
-          .sort((a, b) => b[1] - a[1])
-          .map(([cat, amt]) => `
-            <div class="cat-item">
-              <div class="cat-name">${escapeHtml(cat)}</div>
-              <div class="cat-amt">${formatSol(amt)}</div>
-            </div>
-          `).join('');
+        catGrid.innerHTML = cats
+          .map(([cat, monto]) => `<div class="cat-item"><span>${escapeHtml(cat)}</span><strong>${formatMoney(monto)}</strong></div>`)
+          .join("");
       }
 
-      // Gastos
-      const gastosBody = document.getElementById('gastosBody');
-      const gastos = data.gastos || [];
-      gastosBody.innerHTML = gastos.length ? gastos.map(g => `
+      // Filtro categorías en Gastos
+      const selectCat = document.getElementById("filtroGastoCat");
+      const prevCat = selectCat.value;
+      const uniqueCats = Array.from(new Set((data.gastos || []).map(g => g.categoria).filter(Boolean))).sort();
+      selectCat.innerHTML = `<option value="">Todas las categorías</option>` +
+        uniqueCats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      if (uniqueCats.includes(prevCat)) selectCat.value = prevCat;
+
+      renderGastos();
+      renderDespensa();
+      renderCronograma();
+      renderDocumentos();
+    }
+
+    function renderGastos() {
+      const q = (document.getElementById("filtroGastoTexto").value || "").trim().toLowerCase();
+      const catFilter = document.getElementById("filtroGastoCat").value;
+      const rows = (dashboardData?.gastos || []).filter(g => {
+        const matchCat = !catFilter || g.categoria === catFilter;
+        const matchTxt = !q ||
+          String(g.observacion || "").toLowerCase().includes(q) ||
+          String(g.categoria || "").toLowerCase().includes(q);
+        return matchCat && matchTxt;
+      });
+
+      const tbody = document.getElementById("tbodyGastos");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="5">No hay gastos para mostrar.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(g => `
         <tr>
           <td>${escapeHtml(g.fecha)}</td>
           <td>${escapeHtml(g.categoria)}</td>
+          <td>${escapeHtml(g.relevancia)}</td>
           <td>${escapeHtml(g.observacion)}</td>
-          <td>${escapeHtml(g.relevancia || '-')}</td>
-          <td><strong>${formatSol(g.costo)}</strong></td>
+          <td>${formatMoney(g.costo)}</td>
         </tr>
-      `).join('') : `<tr><td colspan="5" class="empty-msg">No hay gastos para mostrar.</td></tr>`;
+      `).join("");
+    }
 
-      // Despensa
-      const despensaBody = document.getElementById('despensaBody');
-      const despensa = data.despensa || [];
-      const opcionesDespensa = ['Listo', 'Casi agotado', 'Agotado'];
-      despensaBody.innerHTML = despensa.length ? despensa.map(d => {
-        const opts = Array.from(new Set([...opcionesDespensa, d.estado].filter(Boolean)));
+    function renderDespensa() {
+      const q = (document.getElementById("filtroDespensaTexto").value || "").trim().toLowerCase();
+      const stFilter = document.getElementById("filtroDespensaEstado").value;
+      const estados = ["Listo", "Casi agotado", "Agotado", "No abastecido"];
+
+      const rows = (dashboardData?.despensa || []).filter(d => {
+        const matchSt = !stFilter || String(d.estado || "").toLowerCase() === stFilter.toLowerCase();
+        const matchTxt = !q ||
+          String(d.producto || "").toLowerCase().includes(q) ||
+          String(d.lugar || "").toLowerCase().includes(q) ||
+          String(d.categoria || "").toLowerCase().includes(q);
+        return matchSt && matchTxt;
+      });
+
+      const tbody = document.getElementById("tbodyDespensa");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="6">No hay ítems en despensa.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(d => {
+        const options = estados.includes(d.estado) ? estados : [d.estado, ...estados];
         return `
           <tr>
-            <td><strong>${escapeHtml(d.producto)}</strong></td>
+            <td>${escapeHtml(d.producto)}</td>
             <td>${escapeHtml(d.categoria)}</td>
             <td>${escapeHtml(d.porciones)}</td>
             <td>${escapeHtml(d.durabilidad)}</td>
             <td>${escapeHtml(d.lugar)}</td>
             <td>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                ${statusChipHtml(d.estado)}
-                <select class="estado-select" data-despensa-row="${d.rowNumber}">
-                  ${opts.map(op => `<option value="${escapeHtml(op)}" ${op === d.estado ? 'selected' : ''}>${escapeHtml(op)}</option>`).join('')}
-                </select>
-              </div>
+              <select class="despensa-estado-sel" data-row="${d.rowNumber}">
+                ${options.map(opt => `<option value="${escapeHtml(opt)}" ${opt === d.estado ? "selected" : ""}>${escapeHtml(opt)}</option>`).join("")}
+              </select>
             </td>
           </tr>
         `;
-      }).join('') : `<tr><td colspan="6" class="empty-msg">No hay ítems en la despensa.</td></tr>`;
+      }).join("");
 
-      // Cronograma (incluye "No abastecido")
-      const cronoBody = document.getElementById('cronogramaBody');
-      const crono = data.cronograma || [];
-      const opcionesCrono = ['Falta Comprar', 'Comprado', 'No abastecido'];
-      cronoBody.innerHTML = crono.length ? crono.map(c => {
-        const opts = Array.from(new Set([...opcionesCrono, c.estadoCompra].filter(Boolean)));
+      tbody.querySelectorAll(".despensa-estado-sel").forEach(sel => {
+        sel.addEventListener("change", async () => {
+          const rowNumber = Number(sel.dataset.row);
+          const nuevoEstado = sel.value;
+          sel.disabled = true;
+          try {
+            const resp = await apiPost({
+              action: "updateDespensaEstado",
+              pass: currentPass,
+              rowNumber,
+              nuevoEstado
+            });
+            if (!resp.ok) throw new Error(resp.error || "No se pudo actualizar");
+            renderAll(resp);
+            showToast("Estado de despensa actualizado");
+          } catch (err) {
+            showToast("Error al guardar: " + (err.message || err));
+            await loadDashboard();
+          } finally {
+            sel.disabled = false;
+          }
+        });
+      });
+    }
+
+    function renderCronograma() {
+      const q = (document.getElementById("filtroCronoTexto").value || "").trim().toLowerCase();
+      const estadosCompra = ["Falta Comprar", "Comprado", "En proceso"];
+
+      const rows = (dashboardData?.cronograma || []).filter(c => {
+        if (!q) return true;
+        return (
+          String(c.dia || "").toLowerCase().includes(q) ||
+          String(c.receta || "").toLowerCase().includes(q) ||
+          String(c.ingredientes || "").toLowerCase().includes(q)
+        );
+      });
+
+      const tbody = document.getElementById("tbodyCronograma");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="5">No hay registros en cronograma.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(c => {
+        const options = estadosCompra.includes(c.estadoCompra) ? estadosCompra : [c.estadoCompra, ...estadosCompra];
         return `
           <tr>
-            <td><strong>${escapeHtml(c.dia)}</strong></td>
+            <td>${escapeHtml(c.dia)}</td>
             <td>${escapeHtml(c.fecha)}</td>
             <td>${escapeHtml(c.receta)}</td>
             <td>${escapeHtml(c.ingredientes)}</td>
             <td>
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                ${statusChipHtml(c.estadoCompra)}
-                <select class="estado-select" data-crono-row="${c.rowNumber}">
-                  ${opts.map(op => `<option value="${escapeHtml(op)}" ${op === c.estadoCompra ? 'selected' : ''}>${escapeHtml(op)}</option>`).join('')}
-                </select>
-              </div>
+              <select class="crono-estado-sel" data-row="${c.rowNumber}">
+                ${options.map(opt => `<option value="${escapeHtml(opt)}" ${opt === c.estadoCompra ? "selected" : ""}>${escapeHtml(opt)}</option>`).join("")}
+              </select>
             </td>
           </tr>
         `;
-      }).join('') : `<tr><td colspan="5" class="empty-msg">No hay filas en el cronograma.</td></tr>`;
+      }).join("");
 
-      // Documentos
-      const docsBody = document.getElementById('documentosBody');
-      const docs = data.documentos || [];
-      docsBody.innerHTML = docs.length ? docs.map(doc => `
-        <tr>
-          <td><strong>${escapeHtml(doc.tipo)}</strong></td>
-          <td>${escapeHtml(doc.observacion || '-')}</td>
-          <td>${escapeHtml(doc.fecha || '-')}</td>
-          <td>${doc.url ? `<a class="doc-link" href="${escapeHtml(doc.url)}" target="_blank" rel="noopener noreferrer">Abrir enlace</a>` : '-'}</td>
-        </tr>
-      `).join('') : `<tr><td colspan="4" class="empty-msg">No hay documentos registrados.</td></tr>`;
+      tbody.querySelectorAll(".crono-estado-sel").forEach(sel => {
+        sel.addEventListener("change", async () => {
+          const rowNumber = Number(sel.dataset.row);
+          const nuevoEstado = sel.value;
+          sel.disabled = true;
+          try {
+            const resp = await apiPost({
+              action: "updateCronogramaEstado",
+              pass: currentPass,
+              rowNumber,
+              nuevoEstado
+            });
+            if (!resp.ok) throw new Error(resp.error || "No se pudo actualizar");
+            renderAll(resp);
+            showToast("Cronograma actualizado");
+          } catch (err) {
+            showToast("Error al guardar: " + (err.message || err));
+            await loadDashboard();
+          } finally {
+            sel.disabled = false;
+          }
+        });
+      });
+    }
+
+    function renderDocumentos() {
+      const rows = dashboardData?.documentos || [];
+      const tbody = document.getElementById("tbodyDocumentos");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="4">No hay documentos registrados.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(doc => {
+        const safeUrl = doc.url && /^https?:\/\//i.test(doc.url) ? doc.url : "";
+        return `
+          <tr>
+            <td>${escapeHtml(doc.tipo)}</td>
+            <td>${escapeHtml(doc.observacion)}</td>
+            <td>${escapeHtml(doc.fecha)}</td>
+            <td>${safeUrl ? `<a class="link-btn" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">Abrir</a>` : "-"}</td>
+          </tr>
+        `;
+      }).join("");
     }
 
     async function loadDashboard() {
-      const refreshBtn = document.getElementById('refreshBtn');
-      refreshBtn.disabled = true;
-      refreshBtn.textContent = 'Cargando...';
-      try {
-        const data = await callApi({ action: 'getDashboardData', pass: currentPass });
-        if (!data.ok) {
-          throw new Error(data.message || data.error || 'No se pudo cargar el tablero.');
-        }
-        renderDashboard(data);
-      } catch (err) {
-        alert('Error en HOGAR 2: ' + err.message);
-      } finally {
-        refreshBtn.disabled = false;
-        refreshBtn.textContent = 'Actualizar';
+      const resp = await apiPost({ action: "getDashboardData", pass: currentPass });
+      if (!resp.ok) {
+        throw new Error(resp.error || resp.message || "Error al cargar datos");
       }
+      renderAll(resp);
     }
 
-    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const pass = document.getElementById('passInput').value;
-      const btn = document.getElementById('loginBtn');
-      btn.disabled = true;
-      setLoginMessage('Verificando clave con HOGAR 2...');
+      loginError.textContent = "";
+      const pass = passInput.value.trim();
+      if (!pass) return;
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Verificando...";
 
       try {
-        const res = await callApi({ action: 'login', pass });
-        if (!res.ok) {
-          setLoginMessage(res.message || 'Clave incorrecta.', 'error');
+        const auth = await apiPost({ action: "login", pass });
+        if (!auth.ok) {
+          playDeniedSound();
+          loginError.textContent = auth.message || "Acceso denegado: clave incorrecta.";
           return;
         }
         currentPass = pass;
         sessionStorage.setItem(SESSION_KEY, pass);
-        setLoginMessage('Acceso concedido. Cargando datos...', 'ok');
-        showApp();
+        loginScreen.classList.add("hidden");
+        appScreen.classList.remove("hidden");
         await loadDashboard();
       } catch (err) {
-        setLoginMessage(err.message, 'error');
+        playDeniedSound();
+        loginError.textContent = err && err.message ? err.message : "Failed to fetch";
       } finally {
-        btn.disabled = false;
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Entrar a HOGAR 2";
       }
     });
 
-    document.getElementById('refreshBtn').addEventListener('click', loadDashboard);
-
-    document.getElementById('logoutBtn').addEventListener('click', () => {
-      currentPass = '';
-      sessionStorage.removeItem(SESSION_KEY);
-      document.getElementById('passInput').value = '';
-      setLoginMessage('');
-      showLogin();
+    document.getElementById("refreshBtn").addEventListener("click", async () => {
+      try {
+        await loadDashboard();
+        showToast("Datos actualizados");
+      } catch (err) {
+        showToast("Error al actualizar: " + (err.message || err));
+      }
     });
 
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const tabName = btn.getAttribute('data-tab');
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-        document.getElementById('tab-' + tabName).classList.remove('hidden');
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      currentPass = "";
+      sessionStorage.removeItem(SESSION_KEY);
+      passInput.value = "";
+      loginError.textContent = "";
+      appScreen.classList.add("hidden");
+      loginScreen.classList.remove("hidden");
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-panel").forEach(panel => {
+          panel.classList.toggle("hidden", panel.id !== `tab-${target}`);
+        });
       });
     });
 
-    document.addEventListener('change', async (e) => {
-      const target = e.target;
-      if (!target.classList.contains('estado-select')) return;
+    document.getElementById("filtroGastoTexto").addEventListener("input", renderGastos);
+    document.getElementById("filtroGastoCat").addEventListener("change", renderGastos);
+    document.getElementById("filtroDespensaTexto").addEventListener("input", renderDespensa);
+    document.getElementById("filtroDespensaEstado").addEventListener("change", renderDespensa);
+    document.getElementById("filtroCronoTexto").addEventListener("input", renderCronograma);
 
-      const despensaRow = target.getAttribute('data-despensa-row');
-      const cronoRow = target.getAttribute('data-crono-row');
-      const nuevoEstado = target.value;
-      target.disabled = true;
-
-      try {
-        let res;
-        if (despensaRow) {
-          res = await callApi({
-            action: 'updateDespensaEstado',
-            pass: currentPass,
-            rowNumber: Number(despensaRow),
-            nuevoEstado
-          });
-        } else if (cronoRow) {
-          res = await callApi({
-            action: 'updateCronogramaEstado',
-            pass: currentPass,
-            rowNumber: Number(cronoRow),
-            nuevoEstado
-          });
-        }
-        if (res && res.ok) {
-          renderDashboard(res);
-        } else if (res) {
-          throw new Error(res.error || res.message || 'No se pudo actualizar el estado.');
-        }
-      } catch (err) {
-        alert('Error al guardar cambio: ' + err.message);
-        await loadDashboard();
-      } finally {
-        target.disabled = false;
-      }
-    });
-
-    // Auto-login si ya había sesión en esta pestaña
-    (async function init() {
-      const saved = sessionStorage.getItem(SESSION_KEY);
-      if (saved) {
-        currentPass = saved;
-        try {
-          const res = await callApi({ action: 'login', pass: saved });
-          if (res.ok) {
-            showApp();
-            await loadDashboard();
-          } else {
-            sessionStorage.removeItem(SESSION_KEY);
-          }
-        } catch (_) {
-          // Dejar visible el login para reintentar
-        }
-      }
-    })();
+    // Restaurar sesión si existe en la pestaña actual
+    const savedPass = sessionStorage.getItem(SESSION_KEY);
+    if (savedPass) {
+      currentPass = savedPass;
+      loginScreen.classList.add("hidden");
+      appScreen.classList.remove("hidden");
+      loadDashboard().catch(() => {
+        currentPass = "";
+        sessionStorage.removeItem(SESSION_KEY);
+        appScreen.classList.add("hidden");
+        loginScreen.classList.remove("hidden");
+      });
+    }
   </script>
 </body>
 </html>
